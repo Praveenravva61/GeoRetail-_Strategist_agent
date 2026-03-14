@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Location Intelligence Report: Healthy Food Business</title>
+    <style>
+        :root {
+            --color-primary-dark: #1e3a8a;
+            --color-primary-light: #3b82f6;
+            --color-success-dark: #059669;
+            --color-success-light: #10b981;
+            --color-warning-dark: #d97706;
+            --color-warning-light: #f59e0b;
+            --color-neutral-text: #1f2937;
+            --color-neutral-subtext: #6b7280;
+            --color-neutral-border: #d1d5db;
+            --color-neutral-bg-light: #f9fafb;
+            --color-neutral-bg-mid: #e5e7eb;
+            --color-white: #ffffff;
+            --font-family-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            margin: 0;
+            font-family: var(--font-family-sans);
+            background-color: var(--color-neutral-bg-light);
+            color: var(--color-neutral-text);
+            line-height: 1.6;
+        }
+
+        /* --- Slide Structure --- */
+        .slide {
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 4rem 2rem;
+            box-sizing: border-box;
+            border-bottom: 1px solid var(--color-neutral-bg-mid);
+            position: relative;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .slide-footer {
+            position: absolute;
+            bottom: 1rem;
+            left: 2rem;
+            right: 2rem;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: var(--color-neutral-subtext);
+        }
+
+        /* --- Typography & General Styles --- */
+        h1, h2, h3, h4 {
+            font-weight: 700;
+            color: var(--color-primary-dark);
+            margin: 0 0 1rem 0;
+        }
+
+        .slide-title {
+            font-size: 2.25rem;
+            margin-bottom: 2.5rem;
+            text-align: center;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--color-primary-light);
+            display: inline-block;
+        }
+
+        .slide-subtitle {
+            text-align: center;
+            font-size: 1.125rem;
+            color: var(--color-neutral-subtext);
+            margin-bottom: 3rem;
+            max-width: 800px;
+        }
+
+        /* --- Slide 1: Executive Summary --- */
+        .hero {
+            text-align: center;
+        }
+        .hero-main-recommendation {
+            background-color: var(--color-white);
+            border-radius: 1rem;
+            padding: 3rem;
+            margin: 2rem auto;
+            max-width: 800px;
+            box-shadow: var(--shadow-lg);
+            border-top: 8px solid var(--color-success-dark);
+        }
+        .hero-main-recommendation h1 {
+            font-size: 3rem;
+            color: var(--color-primary-dark);
+            margin-bottom: 0.5rem;
+        }
+        .hero-score {
+            font-size: 5rem;
+            font-weight: 800;
+            color: var(--color-success-dark);
+            line-height: 1;
+        }
+        .hero-score-suffix {
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: var(--color-neutral-subtext);
+        }
+        .hero-details {
+            margin-top: 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            color: var(--color-neutral-subtext);
+        }
+        .hero-details span {
+            display: block;
+            font-weight: 600;
+            color: var(--color-neutral-text);
+        }
+        .market-validation {
+            margin-top: 2rem;
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: var(--color-neutral-text);
+        }
+
+        /* --- Cards & Grids --- */
+        .grid {
+            display: grid;
+            gap: 2rem;
+        }
+        .grid-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+        .grid-3 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+
+        .card {
+            background-color: var(--color-white);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-md);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        .card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .card-icon {
+            width: 24px;
+            height: 24px;
+        }
+
+        /* --- Specific Card Styles --- */
+        .strength-card h3 { color: var(--color-success-dark); }
+        .concern-card h3 { color: var(--color-warning-dark); }
+        .mitigation-label {
+            font-weight: 700;
+            color: var(--color-primary-dark);
+            display: block;
+            margin-top: 1rem;
+        }
+
+        /* --- Stat Boxes (Slide 3 & 4) --- */
+        .stat-box {
+            background-color: var(--color-white);
+            border-radius: 0.75rem;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+        }
+        .stat-box-value {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--color-primary-dark);
+            line-height: 1.1;
+        }
+        .stat-box-label {
+            font-size: 1rem;
+            color: var(--color-neutral-subtext);
+            margin-top: 0.5rem;
+        }
+        .stat-box-desc {
+            font-size: 0.875rem;
+            color: var(--color-neutral-subtext);
+            margin-top: 1rem;
+        }
+        .stat-box-value.success { color: var(--color-success-dark); }
+        .stat-box-value.warning { color: var(--color-warning-dark); }
+
+
+        /* --- Slide 5: Alternative Locations --- */
+        .alternative-card {
+            border: 1px solid var(--color-neutral-border);
+            position: relative;
+            padding-top: 3rem;
+        }
+        .alternative-card-header {
+            position: absolute;
+            top: -1px;
+            left: -1px;
+            right: -1px;
+            padding: 0.5rem 1.5rem;
+            border-top-left-radius: 0.75rem;
+            border-top-right-radius: 0.75rem;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .alt-score-73 { background-color: #fef3c7; color: #92400e; } /* Amber */
+        .alt-score-63 { background-color: #ffedd5; color: #9a3412; } /* Orange */
+
+        .alternative-card-score {
+            font-size: 1.5rem;
+        }
+        .alternative-card-content strong {
+            display: block;
+            margin-top: 1rem;
+            color: var(--color-primary-dark);
+        }
+
+        /* --- Slide 6: Insights & Next Steps --- */
+        .insights-list {
+            list-style: none;
+            padding: 0;
+        }
+        .insights-list li {
+            position: relative;
+            padding-left: 2rem;
+            margin-bottom: 1rem;
+        }
+        .insights-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: var(--color-success-dark);
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .next-steps-list {
+            list-style: none;
+            padding: 0;
+            counter-reset: step-counter;
+        }
+        .next-steps-list li {
+            position: relative;
+            padding-left: 2.5rem;
+            margin-bottom: 1rem;
+            padding-top: 0.25rem;
+            padding-bottom: 0.25rem;
+        }
+        .next-steps-list li::before {
+            counter-increment: step-counter;
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 1.75rem;
+            height: 1.75rem;
+            border-radius: 50%;
+            background-color: var(--color-primary-dark);
+            color: var(--color-white);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 700;
+            font-size: 0.875rem;
+        }
+
+        /* --- Slide 7: Methodology --- */
+        .methodology-text {
+            max-width: 800px;
+            text-align: center;
+            font-size: 1.125rem;
+            line-height: 1.8;
+            background-color: var(--color-white);
+            padding: 2.5rem;
+            border-radius: 0.75rem;
+            box-shadow: var(--shadow-md);
+            border-left: 5px solid var(--color-primary-dark);
+        }
+
+        /* --- Print & Responsive --- */
+        @media print {
+            html, body {
+                width: 100%;
+                height: 100%;
+                background: var(--color-white);
+                color: #000;
+                font-size: 12pt;
+            }
+            .slide {
+                min-height: 98vh;
+                page-break-after: always;
+                box-shadow: none;
+                border-bottom: none;
+                padding: 2rem;
+            }
+            .slide-footer {
+                display: block;
+            }
+            .card, .stat-box, .hero-main-recommendation, .methodology-text {
+                box-shadow: none;
+                border: 1px solid var(--color-neutral-border);
+            }
+        }
+        @media (max-width: 768px) {
+            .slide {
+                padding: 4rem 1rem;
+            }
+            .slide-title {
+                font-size: 1.75rem;
+            }
+            .hero-main-recommendation h1 {
+                font-size: 2rem;
+            }
+            .hero-score {
+                font-size: 4rem;
+            }
+            .hero-details {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- SLIDE 1: EXECUTIVE SUMMARY -->
+    <section class="slide" id="slide1">
+        <div class="container hero">
+            <h2 style="font-size: 1rem; font-weight: 600; color: var(--color-neutral-subtext); text-transform: uppercase; letter-spacing: 1.5px;">Location Intelligence Report</h2>
+            <p class="slide-subtitle" style="margin-bottom: 2rem;">A strategic analysis for a new Healthy Food Business in HITEC City, Hyderabad.</p>
+
+            <div class="hero-main-recommendation">
+                <h3 style="font-size: 1.25rem; font-weight: 600; color: var(--color-neutral-subtext); margin: 0;">Top Recommendation</h3>
+                <h1>Zone 3: Transit Hubs</h1>
+                <div class="hero-score">90<span class="hero-score-suffix">/100</span></div>
+                <div class="hero-details">
+                    <div>Business Type:<span>Healthy Food Business</span></div>
+                    <div>Target Location:<span>HUDA Techno Enclave</span></div>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 3rem; color: var(--color-primary-dark);">Market Validation</h3>
+            <p class="market-validation">The market is strong and highly recommended. The target location offers a prime audience of young, affluent, health-conscious professionals with high purchasing power. Rapid growth, existing demand for healthy options, and a non-saturated market for quick, niche breakfast/snack items present a significant business opportunity.</p>
+        </div>
+        <div class="slide-footer">
+            <span>Confidential & Proprietary</span>
+            <span>2026-03-11 | Slide 1 of 7</span>
+        </div>
+    </section>
+
+    <!-- SLIDE 2: TOP RECOMMENDATION DETAILS -->
+    <section class="slide" id="slide2">
+        <div class="container">
+            <h2 class="slide-title">Top Recommendation Details: Zone 3</h2>
+            <p class="slide-subtitle">Zone 3 (Transit Hubs) offers a unique combination of high demand and low competition, aligning perfectly with the proposed business model.</p>
+            
+            <div class="grid grid-2">
+                <div>
+                    <h3 style="color: var(--color-success-dark); font-size: 1.5rem; margin-bottom: 1.5rem;">Key Strengths</h3>
+                    <div class="grid" style="gap: 1.5rem;">
+                        <div class="card strength-card">
+                            <h3>
+                                <svg class="card-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                High Demand, Low Competition
+                            </h3>
+                            <p>This zone combines the highest signals for foot traffic and population density with a near-total lack of organized, healthy food competitors.</p>
+                            <p style="font-size: 0.875rem; color: var(--color-neutral-subtext);"><b>Evidence:</b> Demand Signal Score of 4.7/5.0, low Market Saturation Index of 2.63.</p>
+                        </div>
+                        <div class="card strength-card">
+                            <h3>
+                                <svg class="card-icon" fill="currentColor" viewBox="0 0 20 20"><path d="M17.926 9.038a1 1 0 00-.568-.936l-3.21-1.604-.675-3.714a1 1 0 00-1.932-.35L10 6.173 8.465 2.434a1 1 0 00-1.932.35l-.675 3.714-3.21 1.605a1 1 0 00-.568.936l.26 4.095.536 3.753a1 1 0 00.966.816h8.31a1 1 0 00.966-.816l.536-3.753.26-4.095z"></path></svg>
+                                Perfect Business Model Alignment
+                            </h3>
+                            <p>The high-speed 'grab-and-go' nature of a transit hub is perfectly suited for the business's simple, quick-serve menu.</p>
+                            <p style="font-size: 0.875rem; color: var(--color-neutral-subtext);"><b>Evidence:</b> Addresses the underserved 'hyper-convenience' niche.</p>
+                        </div>
+                        <div class="card strength-card">
+                            <h3>
+                                <svg class="card-icon" fill="currentColor" viewBox="0 0 20 20"><path d="M10.894 2.553a1 1 0 00-1.788 0l-2 4a1 1 0 00.894 1.447h4a1 1 0 00.894-1.447l-2-4zM10 18a1 1 0 01-1-1v-6a1 1 0 112 0v6a1 1 0 01-1 1z"></path></svg>
+                                First-Mover Advantage
+                            </h3>
+                            <p>The absence of dedicated healthy food stalls provides a clear opportunity to become the default choice for health-conscious commuters.</p>
+                             <p style="font-size: 0.875rem; color: var(--color-neutral-subtext);"><b>Evidence:</b> Zone categorized as 'MODERATE', not 'SATURATED'.</p>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h3 style="color: var(--color-warning-dark); font-size: 1.5rem; margin-bottom: 1.5rem;">Concerns & Mitigation</h3>
+                    <div class="grid" style="gap: 1.5rem;">
+                        <div class="card concern-card">
+                             <h3>
+                                <svg class="card-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M8.257 3.099c.636-1.21 2.85-1.21 3.486 0l5.58 10.622c.636 1.21-.472 2.779-1.743 2.779H4.42c-1.27 0-2.379-1.569-1.743-2.779l5.58-10.622zM10 14a1 1 0 110-2 1 1 0 010 2zm0-7a1 1 0 011 1v2a1 1 0 11-2 0V8a1 1 0 011-1z" clip-rule="evenodd"></path></svg>
+                                Risk: Transient Customer Base
+                            </h3>
+                            <p>Commuters are time-sensitive and may exhibit low brand loyalty.</p>
+                            <p><span class="mitigation-label">Mitigation:</span> Optimize for a sub-90-second transaction time, use high-visibility signage, and offer commuter-specific combo deals.</p>
+                        </div>
+                        <div class="card concern-card">
+                            <h3>
+                                <svg class="card-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M8.257 3.099c.636-1.21 2.85-1.21 3.486 0l5.58 10.622c.636 1.21-.472 2.779-1.743 2.779H4.42c-1.27 0-2.379-1.569-1.743-2.779l5.58-10.622zM10 14a1 1 0 110-2 1 1 0 010 2zm0-7a1 1 0 011 1v2a1 1 0 11-2 0V8a1 1 0 011-1z" clip-rule="evenodd"></path></svg>
+                                Risk: Peak Hour Operational Strain
+                            </h3>
+                            <p>Intense, concentrated demand during morning and evening rush hours.</p>
+                            <p><span class="mitigation-label">Mitigation:</span> Implement a system of pre-packing items during off-peak hours and design a streamlined, assembly-line style workflow.</p>
+                        </div>
+                    </div>
+                    <div class="card" style="margin-top: 1.5rem; border-left: 4px solid var(--color-primary-light);">
+                        <h3>Opportunity & Customer</h3>
+                        <p><strong>Opportunity Type:</strong> Transit Hub Anchor</p>
+                        <p><strong>Best Customer Segment:</strong> Time-pressed IT professionals and daily commuters (20-45 age group).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>Confidential & Proprietary</span>
+            <span>2026-03-11 | Slide 2 of 7</span>
+        </div>
+    </section>
+
+    <!-- SLIDE 3: COMPETITION ANALYSIS -->
+    <section class="slide" id="slide3">
+        <div class="container">
+            <h2 class="slide-title">Competition Analysis: Zone 3</h2>
+            <p class="slide-subtitle">The competitive landscape in the Transit Hub zone is exceptionally favorable, characterized by minimal direct competition and moderate market saturation.</p>
+            <div class="grid grid-3">
+                <div class="stat-box">
+                    <div class="stat-box-value success">1</div>
+                    <div class="stat-box-label">Total Competitors</div>
+                    <p class="stat-box-desc">Only one informal competitor identified, indicating a significant market gap for an organized healthy food brand.</p>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-box-value success">2.63</div>
+                    <div class="stat-box-label">Market Saturation Index</div>
+                    <p class="stat-box-desc">A low score signifies a non-saturated market with ample room for a new entrant to capture market share quickly.</p>
+                </div>
+                 <div class="stat-box">
+                    <div class="stat-box-value success">MODERATE</div>
+                    <div class="stat-box-label">Market Category</div>
+                    <p class="stat-box-desc">Categorized as a moderate opportunity, avoiding the high-risk, high-competition "SATURATED" classification of other zones.</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>Confidential & Proprietary</span>
+            <span>2026-03-11 | Slide 3 of 7</span>
+        </div>
+    </section>
+
+    <!-- SLIDE 4: MARKET CHARACTERISTICS -->
+    <section class="slide" id="slide4">
+        <div class="container">
+            <h2 class="slide-title">Market Characteristics: Zone 3</h2>
+            <p class="slide-subtitle">The underlying market and demographic characteristics of the Transit Hub zone strongly support the business case.</p>
+            <div class="grid grid-3">
+                <div class="card">
+                    <h3>
+                        <svg class="card-icon" fill="currentColor" viewBox="0 0 20 20"><path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0110 13v-2.267a5.002 5.002 0 01-1.432-3.734 5.002 5.002 0 01-1.432 3.734V13a5 5 0 01-1.5 3.67c0 .34.024.673.07 1h5.86z"></path></svg>
+                        Population Density
+                    </h3>
+                    <p class="stat-box-value" style="font-size: 2.5rem; text-align: left; color: var(--color-primary-dark)">High</p>
+                    <p>A constant and dense flow of people ensures a large potential customer base throughout the day, especially during peak hours.</p>
+                </div>
+                <div class="card">
+                    <h3>
+                        <svg class="card-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4 4a2 2 0 00-2 2v4a2 2 0 002 2v4a2 2 0 002 2h8a2 2 0 002-2v-4a2 2 0 002-2V6a2 2 0 00-2-2H4zm2 6a1 1 0 100 2h8a1 1 0 100-2H6z" clip-rule="evenodd"></path></svg>
+                        Income Level
+                    </h3>
+                    <p class="stat-box-value" style="font-size: 2.5rem; text-align: left; color: var(--color-primary-dark)">High</p>
+                    <p>The target demographic of IT professionals and commuters has high disposable income and a greater willingness to pay for healthy, convenient food options.</p>
+                </div>
+                <div class="card">
+                    <h3>
+                        <svg class="card-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path></svg>
+                        Foot Traffic Pattern
+                    </h3>
+                    <p class="stat-box-value" style="font-size: 2.5rem; text-align: left; color: var(--color-primary-dark)">Bi-Modal Peaks</p>
+                    <p>Extremely high traffic during 8-10 AM & 5-7 PM on weekdays, which perfectly aligns with the breakfast and evening snack business model.</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>Confidential & Proprietary</span>
+            <span>2026-03-11 | Slide 4 of 7</span>
+        </div>
+    </section>
+
+    <!-- SLIDE 5: ALTERNATIVE LOCATIONS -->
+    <section class="slide" id="slide5">
+        <div class="container">
+            <h2 class="slide-title">Alternative Locations Considered</h2>
+            <p class="slide-subtitle">While other zones present opportunities, they carry higher risks or lower potential returns compared to the recommended Zone 3.</p>
+            <div class="grid grid-2">
+                <div class="card alternative-card">
+                    <div class="alternative-card-header alt-score-73">
+                        <span>Zone 1: IT Park Core</span>
+                        <span class="alternative-card-score">73/100</span>
+                    </div>
+                    <div class="alternative-card-content">
+                        <p><strong>Key Strength:</strong> Unmatched concentration of the core target demographic (high-income IT professionals).</p>
+                        <p><strong>Key Concern:</strong> Extremely high market saturation and intense competition from subsidized corporate cafeterias.</p>
+                        <p><strong>Reason Not Chosen:</strong> Classified as 'SATURATED' and 'High-Risk', presenting a significant barrier to entry and profitability.</p>
+                    </div>
+                </div>
+                 <div class="card alternative-card">
+                    <div class="alternative-card-header alt-score-63">
+                        <span>Zone 2: Main Commercial Corridors</span>
+                        <span class="alternative-card-score">63/100</span>
+                    </div>
+                    <div class="alternative-card-content">
+                        <p><strong>Key Strength:</strong> A low-risk 'OPPORTUNITY' zone with the lowest market saturation.</p>
+                        <p><strong>Key Concern:</strong> Foot traffic is more dispersed, potentially leading to a slower initial growth trajectory.</p>
+                        <p><strong>Reason Not Chosen:</strong> Lacks the explosive growth potential of capturing the massive, concentrated commuter flow in Zone 3.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>Confidential & Proprietary</span>
+            <span>2026-03-11 | Slide 5 of 7</span>
+        </div>
+    </section>
+
+    <!-- SLIDE 6: KEY INSIGHTS & NEXT STEPS -->
+    <section class="slide" id="slide6">
+        <div class="container">
+            <h2 class="slide-title">Key Insights & Next Steps</h2>
+             <div class="grid grid-2">
+                <div class="card" style="background: var(--color-neutral-bg-light); box-shadow: none;">
+                    <h3 style="color: var(--color-primary-dark);">Strategic Insights</h3>
+                    <ul class="insights-list">
+                        <li>The primary opportunity is the 'Breakfast & Snack Gap', as competitors focus on the lunch market.</li>
+                        <li>Hyper-convenience and speed ('healthy meal in under two minutes') are the most critical success factors.</li>
+                        <li>Subsidized corporate cafeterias are the biggest indirect competitor; avoid direct competition by targeting different locations and times.</li>
+                        <li>The simple menu is a strategic strength, enabling low costs, fast service, and consistent quality.</li>
+                        <li>A physical stall is essential for impulse buys, while delivery platforms are key for scaling.</li>
+                        <li>Positioning as the most affordable and healthy quick option allows competition against both street food (on health) and restaurants (on price/speed).</li>
+                    </ul>
+                </div>
+                <div class="card" style="background: var(--color-neutral-bg-light); box-shadow: none;">
+                    <h3 style="color: var(--color-primary-dark);">Actionable Next Steps</h3>
+                     <ol class="next-steps-list">
+                        <li>Conduct on-site scouting at Hitech City Metro Station exits to identify ideal kiosk placement.</li>
+                        <li>Develop a compact, high-efficiency 'grab-and-go' stall layout.</li>
+                        <li>Contact GHMC and HMRL regarding permits for kiosks.</li>
+                        <li>Design a simple, high-visibility menu board with 'Commuter Combo' deals.</li>
+                        <li>Finalize a reliable daily supply chain for fresh ingredients.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>Confidential & Proprietary</span>
+            <span>2026-03-11 | Slide 6 of 7</span>
+        </div>
+    </section>
+
+    <!-- SLIDE 7: METHODOLOGY -->
+    <section class="slide" id="slide7">
+        <div class="container">
+            <h2 class="slide-title">Methodology</h2>
+            <div class="methodology-text">
+                <p>The recommendation is derived from a multi-stage analysis including: comprehensive market research, simulated competitor mapping, and a quantitative gap analysis that scored and ranked four zones on weighted metrics like demand signals, competitor density, market saturation, and infrastructure.</p>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>Confidential & Proprietary</span>
+            <span>2026-03-11 | Slide 7 of 7</span>
+        </div>
+    </section>
+
+</body>
+</html>
